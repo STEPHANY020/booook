@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d536f">
+  <title>Mi Biblioteca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="welcome" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="brand-mark">✦</div>
+      <p class="eyebrow">UN LUGAR PARA TUS HISTORIAS</p>
+      <h1>Bienvenida a<br><em>Mi Biblioteca</em></h1>
+      <p class="welcome-copy">Cada historia merece un lugar donde vivir. Crea, escribe, lee y comparte mundos que nacen de tu imaginación.</p>
+      <label class="field-label" for="readerName">¿Cómo te llamas?</label>
+      <input id="readerName" class="field" placeholder="Escribe tu nombre" maxlength="35">
+      <label class="field-label" for="favoriteColor">¿Qué ambiente te gusta?</label>
+      <select id="favoriteColor" class="field">
+        <option value="lavender">Lavanda elegante</option>
+        <option value="rose">Rosa romántico</option>
+        <option value="night">Noche literaria</option>
+        <option value="sage">Verde tranquilo</option>
+        <option value="white">Blanco claro</option>
+        <option value="purple">Morado profundo</option>
+      </select>
+      <label class="field-label" for="favoriteGenre">¿Qué tipo de libros te gustaría escribir?</label>
+      <select id="favoriteGenre" class="field">
+        <option>Romance</option><option>Drama</option><option>Fantasía</option>
+        <option>Misterio</option><option>Ficción histórica</option><option>Aventura</option><option>Otros</option>
+      </select>
+      <button class="btn primary full" id="enterLibrary">Entrar a mi biblioteca <span>→</span></button>
+      <p class="tiny-note">Tu espacio de escritura personal</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <a class="logo" href="#" data-view="home"><span class="logo-icon">✦</span><span>mi biblioteca<small>UN UNIVERSO DE HISTORIAS</small></span></a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <button class="nav-link active" data-view="home"><span>⌂</span> Inicio</button>
+      <button class="nav-link" data-view="books"><span>▤</span> Mis libros</button>
+      <button class="nav-link" data-view="create"><span>＋</span> Crear un libro</button>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">✧</div><div><strong id="sideName">Lectora</strong><small>Autora de historias</small></div></div>
+        <button id="changeProfile" class="quiet-link">Editar preferencias</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="date-label">TU RINCÓN CREATIVO</span><div class="top-greeting" id="topGreeting">Hola, lectora</div></div>
+        <button class="top-create" data-view="create">＋ <span>Nuevo libro</span></button>
+      </header>
+
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="hero-text"><span class="eyebrow light">BIENVENIDA A TU MUNDO</span><h2>Las historias que<br>imaginas <em>merecen existir.</em></h2>
+          <p>Un espacio para convertir tus ideas en libros, capítulo a capítulo. Escribe sin límites y guarda cada página de tu imaginación.</p>
+          <button class="btn cream" data-view="create">Comenzar una historia <span>→</span></button></div>
+          <div class="hero-art"><div class="sun"></div><div class="book-stack"><div class="book b1"></div><div class="book b2"></div><div class="book b3"></div></div><span class="spark s1">✧</span><span class="spark s2">✦</span></div>
+        </div>
+        <div class="code-access-card">
+          <div class="code-access-icon">⌑</div>
+          <div class="code-access-copy"><span class="eyebrow">¿TIENES UN CÓDIGO?</span><h3>Abre un libro con su código</h3><p>Pega el código que te compartieron para abrir la portada, leer la historia y escuchar su audiolibro.</p></div>
+          <div class="code-access-form"><input id="accessBookCode" class="field" type="text" maxlength="250000" placeholder="Pega aquí el código del libro" aria-label="Código del libro"><button id="accessBookButton" class="btn primary">Buscar libro →</button></div>
+          <p id="accessCodeMessage" class="code-access-message" aria-live="polite"></p>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">TU COLECCIÓN</span><h3>Continúa creando</h3></div><button class="text-button" data-view="books">Ver todos los libros →</button></div>
+        <div id="recentBooks" class="book-grid"></div>
+        <div class="empty-state" id="homeEmpty"><div class="empty-icon">✧</div><h3>Tu primera historia comienza aquí</h3><p>Crea tu primer libro y dale vida a los personajes que viven en tu imaginación.</p><button class="btn primary" data-view="create">Crear mi primer libro</button></div>
+      </section>
+
+      <section id="booksView" class="view hidden">
+        <div class="page-heading"><span class="eyebrow">TU COLECCIÓN PERSONAL</span><h2>Mis libros</h2><p>Todos tus mundos reunidos en un solo lugar.</p></div>
+        <div class="toolbar"><input id="searchBooks" class="field search-field" placeholder="⌕  Buscar un libro..."><button class="btn primary" data-view="create">＋ Crear libro</button></div>
+        <div id="allBooks" class="book-grid"></div>
+        <div class="empty-state hidden" id="booksEmpty"><div class="empty-icon">▤</div><h3>Aún no tienes libros</h3><p>Cuando guardes tu primera historia, aparecerá aquí.</p><button class="btn primary" data-view="create">Crear mi libro</button></div>
+      </section>
+
+      <section id="createView" class="view hidden">
+        <div class="page-heading"><span class="eyebrow">TALLER DE ESCRITURA</span><h2 id="editorHeading">Crear un libro</h2><p>Primero imagina la portada. Después, deja que la historia hable.</p></div>
+        <form id="bookForm" class="editor-card">
+          <div class="cover-and-fields">
+            <div><label class="field-label">Portada del libro</label><label class="cover-upload" for="coverInput" id="coverPreview"><span class="upload-symbol">＋</span><strong>Agregar portada</strong><small>JPG, PNG o WEBP</small></label><input id="coverInput" type="file" accept="image/*" hidden></div>
+            <div class="form-fields">
+              <label class="field-label" for="bookTitle">Título del libro *</label><input id="bookTitle" class="field" required maxlength="100" placeholder="Ej. Entre el oro y las heridas">
+              <label class="field-label" for="bookAuthor">Nombre del autor *</label><input id="bookAuthor" class="field" required maxlength="70" placeholder="Tu nombre de autora">
+              <label class="field-label" for="bookGenre">Género literario</label><select id="bookGenre" class="field"><option>Romance</option><option>Drama</option><option>Fantasía</option><option>Misterio</option><option>Ficción histórica</option><option>Aventura</option><option>Otros</option></select>
+              <label class="field-label" for="bookDescription">Descripción / sinopsis *</label><textarea id="bookDescription" class="field" rows="4" required maxlength="900" placeholder="¿De qué trata tu historia? Presenta el mundo, sus personajes y el conflicto..."></textarea>
+            </div>
+          </div>
+          <div class="editor-actions"><button type="button" class="btn outline" data-view="books">Cancelar</button><button class="btn primary" type="submit">Guardar y crear capítulos <span>→</span></button></div>
+        </form>
+      </section>
+
+      <section id="chaptersView" class="view hidden">
+        <div class="page-heading"><span class="eyebrow">CONSTRUYE TU HISTORIA</span><h2 id="chapterBookTitle">Capítulos</h2><p>Escribe con calma. Cada capítulo es una nueva página de tu universo.</p></div>
+        <div class="chapter-layout">
+          <aside class="chapter-list-card"><div class="chapter-list-head">CONTENIDO <button id="addChapter" class="plus-button">＋</button></div><div id="chapterList"></div></aside>
+          <div class="chapter-editor">
+            <div class="chapter-number" id="chapterNumber">CAPÍTULO 1</div>
+            <label class="field-label" for="chapterTitle">Subtítulo del capítulo</label><input id="chapterTitle" class="field" placeholder="Ej. El comienzo de todo">
+            <label class="field-label" for="chapterText">Texto de tu capítulo</label><textarea id="chapterText" class="field chapter-writing" placeholder="Escribe aquí todo lo que sucede en este capítulo..."></textarea>
+            <div class="word-count" id="wordCount">0 palabras</div>
+            <div class="chapter-bottom"><button id="deleteChapter" class="quiet-link danger">Eliminar capítulo</button><div class="chapter-buttons"><button id="saveChapter" class="btn outline">Guardar capítulo</button><button id="nextChapter" class="btn primary">Siguiente capítulo →</button></div></div>
+            <div class="audio-card audio-player"><div class="audio-icon">♫</div><div class="audio-copy"><strong>Tu audiolibro</strong><small>Guarda el capítulo y escucha todo el texto con controles de reproducción.</small></div><button id="prepareAudio" class="btn audio-btn">Guardar y preparar audio</button></div>
+            <div id="audioControls" class="audio-controls hidden"><button id="playAudio" class="btn primary">▶ Comenzar</button><button id="pauseAudio" class="btn outline">Ⅱ Pausar</button><button id="resumeAudio" class="btn outline">▶ Continuar</button><button id="stopAudio" class="btn outline">■ Detener</button></div>
+            <div class="audio-note" id="audioStatus" aria-live="polite">Primero termina de escribir y guarda tu capítulo para preparar la narración.</div>
+          </div>
+        </div>
+        <div class="finish-row"><button id="finishBook" class="btn primary">Finalizar y ver mi libro ✓</button></div>
+      </section>
+
+      <section id="detailView" class="view hidden">
+        <button class="back-link" data-view="books">← Volver a mis libros</button>
+        <div id="bookDetail"></div>
+      </section>
+
+      <section id="readerView" class="view hidden">
+        <div class="reader-top"><button id="closeReader" class="back-link">← Salir y guardar</button><span id="readerBookName"></span><label class="reader-theme-label">Apariencia <select id="readerTheme" class="field reader-theme"><option value="white">Blanco</option><option value="night">Negro</option><option value="purple">Morado</option><option value="lavender">Lavanda</option><option value="rose">Rosa</option></select></label></div>
+        <div id="readerCover" class="reader-cover hidden"></div>
+        <article class="reader-page"><div class="reader-kicker" id="readerChapterNo"></div><h2 id="readerChapterTitle"></h2><div id="readerText" class="reader-text"></div><div class="reader-page-footer"><span id="readerPageCount"></span><span>✦</span></div></article>
+        <div class="reader-controls"><button id="prevPage" class="btn outline">← Anterior</button><span id="readerProgress"></span><button id="saveProgress" class="btn outline">Guardar dónde me quedé</button><button id="nextPage" class="btn primary">Siguiente →</button></div><div class="reader-audio"><button id="readerPlay" class="btn primary">♫ Escuchar capítulo</button><button id="readerPause" class="btn outline">Ⅱ Pausar</button><button id="readerResume" class="btn outline">▶ Continuar</button><button id="readerStop" class="btn outline">■ Detener</button><span id="readerAudioStatus" aria-live="polite">Audio listo cuando quieras escuchar.</span></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="shareModal" class="modal hidden"><div class="modal-card"><button class="modal-close" data-close="shareModal">×</button><span class="eyebrow">COMPARTE TU UNIVERSO</span><h2>Tu código de lectura</h2><p>Comparte este código con quien quieras invitar a leer tu historia.</p><div class="share-code" id="shareCode">BIB-000000</div><button id="copyCode" class="btn primary full">Copiar código</button><p class="tiny-note">Este código portátil incluye el texto y la portada optimizada del libro. Cópialo completo y envíaselo a tus lectores. Ellos solo podrán leer y escuchar; no podrán editar tu original.</p></div></div>
+  <div id="rateModal" class="modal hidden"><div class="modal-card"><button class="modal-close" data-close="rateModal">×</button><span class="eyebrow">OPINIÓN DE LECTORES</span><h2>Califica esta historia</h2><p>¿Cuánto te gustó este libro?</p><div class="stars" id="ratingStars"><button data-rate="1">★</button><button data-rate="2">★</button><button data-rate="3">★</button><button data-rate="4">★</button><button data-rate="5">★</button></div><p id="ratingLabel" class="rating-label">Selecciona una calificación</p><button id="saveRating" class="btn primary full">Guardar calificación</button></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
